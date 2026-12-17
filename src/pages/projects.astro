@@ -3,6 +3,30 @@ import Layout from '../layouts/Layout.astro';
 
 const projects = [
   {
+    id: 'varmaan',
+    name: 'VARMAAN-24B',
+    subtitle: 'Open-Weight Coding Agent CLI & QLoRA + DPO Pipeline',
+    tags: ['Python 3.11+', 'Devstral-24B', 'QLoRA / DPO', 'Sandboxed Agent'],
+    tagColors: ['cyan', 'purple', 'rose', 'cyan'],
+    status: 'Open Source',
+    statusColor: 'green',
+    description: `An open-weight (Apache-2.0) software engineering agent runtime and post-training pipeline built around <code>Devstral-Small-2507</code>. Features an inspect → patch → verify execution loop, canonical <code>150</code>-line / <code>4,000</code>-char observation truncation aligned between training and inference, SSRF-hardened web lookup, and dual-T4 QLoRA SFT + execution-verified DPO training.`,
+    features: [
+      'Zero-dependency Python 3.11+ CLI agent & OpenAI-compatible runtime (Ollama, vLLM, llama.cpp)',
+      'Workspace-jailed file tools with unique snippet patching & path-traversal blocking',
+      'Secret-stripped subprocess sandbox for isolated Python/Node test verification',
+      'SSRF-safe live web search & docs fetch blocking private/loopback IPs and unsafe redirects',
+      'Verified multi-turn dataset pipeline (SWE-smith, BigCodeBench, CodeContests) + DPO pair generator',
+      'Automated 20-test unit/security CI suite passing on GitHub Actions',
+    ],
+    links: [
+      { label: 'View Project Page ↗', href: 'https://zeros-codexd.github.io/Varmaan/', primary: true },
+      { label: 'View Source Code ↗', href: 'https://github.com/Zeros-CodeXD/Varmaan', primary: false },
+    ],
+    glowColor: 'cyan',
+    icon: '🧠',
+  },
+  {
     id: 'nexus',
     name: 'NEXUS V2',
     subtitle: 'Superpower Edition',
@@ -99,7 +123,7 @@ const projects = [
 
 <Layout
   title="ZEROS | Projects"
-  description="NEXUS V2 OSINT tool, TITAN INTEL API, APEX TITAN trading terminal, and CYAN offline AI assistant — all built by ZEROS."
+  description="Varmaan-24B coding agent, NEXUS V2 OSINT tool, TITAN INTEL API, APEX TITAN trading terminal, and CYAN offline AI assistant — built by ZEROS."
   activePage="/projects"
 >
   <!-- Page header -->
@@ -212,4 +236,3 @@ const projects = [
     .project-left { flex-direction: column; align-items: flex-start; }
   }
 </style>
-
