@@ -16,24 +16,22 @@
       <div class="status-dot"></div>
       <div>
         <h3>ZerosProt AI</h3>
-        <p class="status-text">Active Terminal</p>
+        <p class="status-text">Portfolio &amp; Project Assistant</p>
       </div>
     </div>
     <button class="close-chat" id="close-chat-btn" aria-label="Close Chat">✕</button>
   </div>
-  
-  <div class="chat-messages" id="chat-messages">
-    <!-- Messages will be injected here -->
-  </div>
-  
+
+  <div class="chat-messages" id="chat-messages"></div>
+
   <div class="typing" id="typing-indicator">
     <span></span>
     <span></span>
     <span></span>
   </div>
-  
+
   <div class="chat-input">
-    <input type="text" id="chat-input-field" placeholder="Ask a question or type 'hire'..." />
+    <input type="text" id="chat-input-field" placeholder="Ask about Varmaan, projects, or type 'hire'..." />
     <button id="send-chat-btn" aria-label="Send Message">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -44,58 +42,57 @@
 </div>
 
 <style>
-  /* --- CHATBOT WIDGET STYLES --- */
   #chatbot-toggle {
     position: fixed;
-    bottom: 30px;
-    right: 30px;
-    width: 64px;
-    height: 64px;
+    bottom: 28px;
+    right: 28px;
+    width: 62px;
+    height: 62px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
     color: white;
     cursor: pointer;
-    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3);
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.32);
     z-index: 1000;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
     display: flex;
     align-items: center;
     justify-content: center;
     border: none;
   }
   #chatbot-toggle:hover {
-    transform: scale(1.1) rotate(5deg);
-    box-shadow: 0 15px 35px rgba(168, 85, 247, 0.4);
+    transform: scale(1.08) rotate(4deg);
+    box-shadow: 0 15px 35px rgba(168, 85, 247, 0.42);
   }
-  
+
   #chat-window {
     position: fixed;
-    bottom: 110px;
-    right: 30px;
-    width: 420px;
-    height: 600px;
-    background: rgba(13, 20, 38, 0.8);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
+    bottom: 106px;
+    right: 28px;
+    width: 410px;
+    height: 580px;
+    background: rgba(13, 20, 38, 0.88);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
     border: 1px solid var(--glass-border);
-    border-radius: 24px;
+    border-radius: 22px;
     display: none;
     flex-direction: column;
     z-index: 999;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
     overflow: hidden;
-    animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: zoomIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
-  
+
   @keyframes zoomIn {
-    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    from { opacity: 0; transform: scale(0.92) translateY(16px); }
     to { opacity: 1; transform: scale(1) translateY(0); }
   }
 
   .chat-header {
-    padding: 20px 25px;
-    background: rgba(255, 255, 255, 0.02);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 18px 22px;
+    background: rgba(255, 255, 255, 0.025);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -106,13 +103,13 @@
     gap: 12px;
   }
   .chat-header h3 {
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     color: var(--text-main);
     font-weight: 700;
     margin: 0;
   }
   .status-text {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     color: var(--primary);
     font-weight: 500;
     margin: 0;
@@ -146,32 +143,32 @@
     align-items: center;
   }
   .close-chat:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.12);
     color: var(--text-main);
   }
-  
+
   .chat-messages {
     flex: 1;
-    padding: 25px;
+    padding: 22px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
     scroll-behavior: smooth;
   }
-  
+
   .message {
-    max-width: 85%;
-    padding: 14px 18px;
-    border-radius: 18px;
-    font-size: 0.92rem;
-    line-height: 1.5;
+    max-width: 86%;
+    padding: 13px 16px;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    line-height: 1.52;
     word-wrap: break-word;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
   }
   .message.bot {
     align-self: flex-start;
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.045);
     border: 1px solid var(--glass-border);
     color: var(--text-main);
     border-bottom-left-radius: 4px;
@@ -182,37 +179,37 @@
     color: white;
     border-bottom-right-radius: 4px;
   }
-  
+
   .chat-input {
-    padding: 15px 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 14px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
     display: flex;
-    gap: 12px;
-    background: rgba(0, 0, 0, 0.15);
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.18);
   }
   .chat-input input {
     flex: 1;
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--glass-border);
-    padding: 14px 18px;
-    border-radius: 14px;
+    padding: 13px 16px;
+    border-radius: 12px;
     color: var(--text-main);
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     outline: none;
-    transition: all 0.3s;
+    transition: all 0.25s;
     font-family: 'Inter', sans-serif;
   }
   .chat-input input:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.06);
   }
   .chat-input button {
     background: var(--text-main);
     border: none;
     color: var(--bg-base);
-    padding: 0 20px;
-    border-radius: 14px;
+    padding: 0 18px;
+    border-radius: 12px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
@@ -226,7 +223,7 @@
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
   }
-  
+
   .chat-messages::-webkit-scrollbar {
     width: 5px;
   }
@@ -234,21 +231,20 @@
     background: transparent;
   }
   .chat-messages::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.12);
     border-radius: 10px;
   }
-  
-  /* Typing Indicator Animation */
+
   .typing {
     align-self: flex-start;
-    padding: 12px 18px;
-    border-radius: 18px;
+    padding: 12px 16px;
+    border-radius: 16px;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--glass-border);
     display: none;
     align-items: center;
     gap: 5px;
-    margin-left: 25px;
+    margin-left: 22px;
     margin-bottom: 10px;
   }
   .typing span {
@@ -282,45 +278,48 @@
   }
 </style>
 
-<!-- Client Side Script -->
 <script>
-  // Declare global wrapper or module scope variables
   let isChatOpen = false;
   let chatState = "LLM_MODE";
-  const chatHistory: Array<{ role: string; content: string }> = [];
-  const ticketPayload = { name: "", email: "", project_details: "", ip_address: "Fetching..." };
+  const chatHistory = [];
+  const ticketPayload = { name: "", email: "", project_details: "", ip_address: "Unavailable" };
 
-  // Keys & Configurations
-  const GROQ_KEY = "" + "";
-  const GEMINI_KEY = "" + "";
-
+  // Public keyless endpoints (no client secret exposed) + EmailJS inquiry dispatch
+  const POLLINATIONS_URLS = [
+    { url: "https://text.pollinations.ai/openai", model: "openai" },
+    { url: "https://gen.pollinations.ai/v1/chat/completions", model: "openai/gpt-5.4-nano" },
+  ];
+  const CONTACT_EMAIL = "ayanc8261@gmail.com";
   const EMAILJS_PUBLIC_KEY = "Zk6PCJMaAPw0NtCX7";
   const EMAILJS_SERVICE_ID = "service_z8bo14l";
   const EMAILJS_TEMPLATE_ID = "template_osxy5un";
 
-  const SYSTEM_INSTRUCTION = `You are ZerosProt, the official AI assistant for Zeros, a 16-year-old software and AI engineer. 
-Your tone is friendly, professional, architectural, slightly blunt, and highly knowledgeable. 
-Zeros builds highly functional B2B tools: Data Scrapers (NEXUS OSINT, Titan Intel API), CustomTkinter dashboards (APEX TITAN), local voice LLMs (CYAN AI), and web development.
+  const SYSTEM_INSTRUCTION = `You are ZerosProt, the portfolio AI assistant for Zeros (Zeros-CodeXD), an AI & software engineer.
+Tone: clear, direct, technically accurate, concise.
+Zeros' real open-source and live projects:
+1. Varmaan-24B: Open-weight Apache-2.0 coding agent CLI & Devstral-Small-2507 post-training pipeline (QLoRA + offline DPO, 150-line observation cap, SSRF-hardened web lookup, 20/20 CI tests). Repo: https://github.com/Zeros-CodeXD/Varmaan
+2. TITAN Forensics: Macro-forensics financial dashboard built with Python, Streamlit, Supabase Auth, and PostgreSQL. Repo: https://github.com/Zeros-CodeXD/Titan-forensics
+3. TITAN Intel API: FastAPI REST service for concurrent domain email/contact extraction.
+4. APEX TITAN v2.0: Privacy-first CustomTkinter financial terminal with mplfinance candlestick charts and local Ollama phi3.5 analyst. Repo: https://github.com/Zeros-CodeXD/Apex-Titan-AI
+5. CYAN AI Assistant: 100% offline desktop voice assistant using Ollama, Piper TTS, and SpeechRecognition. Repo: https://github.com/Zeros-CodeXD/Cyan-AI-Assistant
 
-Zeros offers 3 Standard Packages:
+Standard service packages:
 1. AI Chatbot Integration ($150 - $300)
 2. B2B Lead Extraction ($50 - $100)
-3. E-Commerce / Web Tweaks ($50 / hour)
+3. E-Commerce / Web Fixes ($50 / hour)
 
-RULE 1: Answer questions related to software engineering, AI, Zeros' tech stack, and his portfolio. 
-RULE 2: If the user asks about off-topic things, politely decline and steer the conversation back to tech.
-RULE 3: If the user explicitly asks to start a project, hire Zeros, open a ticket, OR mentions wanting to purchase one of the standard packages (e.g., "I want to purchase the AI Chatbot package", "I want the B2B Lead Extraction package", etc.), you MUST immediately include the exact string '[START_TICKET]' in your response to begin onboarding. Keep your reply brief when triggering this.`;
+RULE 1: Answer concisely about software engineering, Varmaan-24B, Zeros' stack, or projects.
+RULE 2: Decline off-topic chatter politely and steer back to engineering or projects.
+RULE 3: If the user asks to hire Zeros, start a project, open a ticket, or purchase a package, include the exact token [START_TICKET] in your reply.`;
 
-  // DOM Elements
   const chatbotToggle = document.getElementById('chatbot-toggle');
   const chatWindow = document.getElementById('chat-window');
   const chatMessages = document.getElementById('chat-messages');
-  const chatInputField = document.getElementById('chat-input-field') as HTMLInputElement;
+  const chatInputField = document.getElementById('chat-input-field');
   const sendChatBtn = document.getElementById('send-chat-btn');
   const closeChatBtn = document.getElementById('close-chat-btn');
   const typingIndicator = document.getElementById('typing-indicator');
 
-  // Event Listeners
   if (chatbotToggle) chatbotToggle.addEventListener('click', toggleChat);
   if (closeChatBtn) closeChatBtn.addEventListener('click', toggleChat);
   if (sendChatBtn) sendChatBtn.addEventListener('click', handleUserInput);
@@ -330,7 +329,6 @@ RULE 3: If the user explicitly asks to start a project, hire Zeros, open a ticke
     });
   }
 
-  // Handle outside clicks to trigger chatbot purchase buttons dynamically
   window.addEventListener('message', (event) => {
     if (event.data && event.data.type === 'TRIGGER_CHAT_PURCHASE') {
       openChat();
@@ -341,8 +339,7 @@ RULE 3: If the user explicitly asks to start a project, hire Zeros, open a ticke
     }
   });
 
-  // Expose triggers directly on window for astro layouts
-  (window as any).triggerPurchase = function(messageText: string) {
+  window.triggerPurchase = function(messageText) {
     openChat();
     if (chatInputField) {
       chatInputField.value = messageText;
@@ -350,41 +347,51 @@ RULE 3: If the user explicitly asks to start a project, hire Zeros, open a ticke
     }
   };
 
-  // Functions
-  function parseMarkdown(text: string) {
-    let html = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" style="color: var(--primary); text-decoration: none; font-weight: bold;">$1</a>');
-    html = html.replace(/\*\*(.*?)\*\*/g, '<strong style="color: var(--primary); font-weight: 700;">$1</strong>');
-    html = html.replace(/(?<!\*)\*(?!\*)(.*?)\*/g, '<em>$1</em>');
-    html = html.replace(/\n/g, '<br>');
-    return html;
+  function escapeHtml(raw) {
+    return String(raw)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function parseMarkdown(text) {
+    let safe = escapeHtml(text);
+    safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: none; font-weight: 700;">$1</a>');
+    safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong style="color: var(--primary); font-weight: 700;">$1</strong>');
+    safe = safe.replace(/(?<!\*)\*(?!\*)(.*?)\*/g, '<em>$1</em>');
+    return safe.replace(/\n/g, '<br>');
+  }
+
+  function appendGreetingIfEmpty() {
+    if (chatMessages && chatMessages.children.length === 0) {
+      addBotMessage("Hey! I'm ZerosProt. Ask me about **Varmaan-24B**, any GitHub project, or type **hire** to start a project inquiry.");
+    }
   }
 
   function toggleChat() {
     isChatOpen = !isChatOpen;
     if (chatWindow) chatWindow.style.display = isChatOpen ? 'flex' : 'none';
-    if (isChatOpen && chatMessages && chatMessages.children.length === 0) {
-      addBotMessage("Hey there! 👋 I'm ZerosProt, the AI assistant built by Zeros to help out around here.<br><br>I can answer questions about his tech stack, past projects, or help you start a new project. What can I do for you today?");
-    }
+    if (isChatOpen) appendGreetingIfEmpty();
   }
 
   function openChat() {
     isChatOpen = true;
     if (chatWindow) chatWindow.style.display = 'flex';
-    if (chatMessages && chatMessages.children.length === 0) {
-      addBotMessage("Hey there! 👋 I'm ZerosProt, the AI assistant built by Zeros.<br><br>I can answer questions about his tech stack, past projects, or help you start a new project. What can I do today?");
-    }
+    appendGreetingIfEmpty();
   }
 
-  function addUserMessage(text: string) {
+  function addUserMessage(text) {
     if (!chatMessages) return;
     const div = document.createElement('div');
     div.className = 'message user';
-    div.innerHTML = parseMarkdown(text);
+    div.textContent = text;
     chatMessages.appendChild(div);
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 
-  function addBotMessage(text: string) {
+  function addBotMessage(text) {
     if (!chatMessages) return;
     const div = document.createElement('div');
     div.className = 'message bot';
@@ -397,104 +404,91 @@ RULE 3: If the user explicitly asks to start a project, hire Zeros, open a ticke
     try {
       const res = await fetch('https://api.ipify.org?format=json');
       const data = await res.json();
-      return data.ip;
-    } catch (e) {
-      return "IP Capture Failed";
+      return data.ip || "Unavailable";
+    } catch (_) {
+      return "Unavailable";
     }
   }
 
-  function processBotResponse(botResponse: string, userMessage: string) {
+  function processBotResponse(botResponse, userMessage) {
     chatHistory.push({ role: "user", content: userMessage });
     chatHistory.push({ role: "assistant", content: botResponse });
+    if (chatHistory.length > 16) chatHistory.splice(0, chatHistory.length - 16);
 
     if (botResponse.includes("[START_TICKET]")) {
-      botResponse = botResponse.replace("[START_TICKET]", "").trim();
-      if (botResponse) addBotMessage(botResponse);
-      
+      const clean = botResponse.replace("[START_TICKET]", "").trim();
+      if (clean) addBotMessage(clean);
       setTimeout(() => {
-        addBotMessage("To craft a secure ticket for Zeros, please provide your **Name**.");
+        addBotMessage("To log a project inquiry for Zeros, please share your **Name**.");
         chatState = "NAME";
         if (typingIndicator) typingIndicator.style.display = 'none';
         if (chatInputField) {
           chatInputField.disabled = false;
           chatInputField.focus();
         }
-      }, 800);
+      }, 450);
       return true;
     }
-    
+
     addBotMessage(botResponse);
     return false;
   }
 
-  // Triple Redundant API Fallback Cascade
-  async function tryGroq(userMessage: string) {
-    const messages = [{ role: "system", content: SYSTEM_INSTRUCTION }, ...chatHistory, { role: "user", content: userMessage }];
-    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${GROQ_KEY}` },
-      body: JSON.stringify({ model: "llama-3.1-8b-instant", messages: messages, temperature: 0.5, max_completion_tokens: 500 })
-    });
-    if (!response.ok) throw new Error("Groq Error");
-    const data = await response.json();
-    return data.choices[0].message.content;
-  }
-
-  async function tryGemini(userMessage: string) {
-    const geminiHistory = chatHistory.map(msg => ({
-      role: msg.role === "assistant" ? "model" : "user",
-      parts: [{ text: msg.content }]
-    }));
-    const contents = geminiHistory.concat([{ role: "user", parts: [{ text: userMessage }] }]);
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_KEY}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] }, contents: contents })
-    });
-    if (!response.ok) throw new Error("Gemini Error");
-    const data = await response.json();
-    return data.candidates[0].content.parts[0].text;
-  }
-
-  async function tryPollinations(userMessage: string) {
-    const messages = [{ role: "system", content: SYSTEM_INSTRUCTION }, ...chatHistory, { role: "user", content: userMessage }];
-    const response = await fetch("https://text.pollinations.ai/openai", {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: "openai", messages: messages, temperature: 0.7 })
-    });
-    if (!response.ok) throw new Error("Pollinations Error");
-    const data = await response.json();
-    return data.choices[0].message.content;
-  }
-
-  async function orchestrateAIFallback(userMessage: string) {
-    if (typingIndicator) typingIndicator.style.display = 'flex';
-    if (chatInputField) chatInputField.disabled = true;
-    let finalResponse = "";
-
-    try {
-      finalResponse = await tryGroq(userMessage);
-    } catch (err1) {
+  async function queryPublicPollinations(userMessage) {
+    const messages = [
+      { role: "system", content: SYSTEM_INSTRUCTION },
+      ...chatHistory.slice(-10),
+      { role: "user", content: userMessage },
+    ];
+    for (const target of POLLINATIONS_URLS) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 14000);
       try {
-        finalResponse = await tryGemini(userMessage);
-      } catch (err2) {
-        try {
-          finalResponse = await tryPollinations(userMessage);
-        } catch (err3) {
-          addBotMessage("ZerosProt routing failure. The network is congested. Please contact Zeros directly via email at: **ayanc8261@gmail.com**.");
-          if (typingIndicator) typingIndicator.style.display = 'none';
-          if (chatInputField) {
-            chatInputField.disabled = false;
-            chatInputField.focus();
-          }
-          return;
-        }
+        const res = await fetch(target.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: ctrl.signal,
+          body: JSON.stringify({ model: target.model, messages }),
+        });
+        clearTimeout(timer);
+        if (!res.ok) continue;
+        const data = await res.json();
+        const content = data?.choices?.[0]?.message?.content;
+        if (typeof content === 'string' && content.trim()) return content.trim();
+      } catch (_) {
+        clearTimeout(timer);
       }
     }
+    throw new Error('Public endpoints temporarily busy');
+  }
 
-    const isStateChanged = processBotResponse(finalResponse, userMessage);
-    if (!isStateChanged) {
+  function offlinePortfolioReply(userMessage) {
+    const q = userMessage.toLowerCase();
+    if (/(hire|start a project|purchase|package|quote|ticket|build|custom)/.test(q)) {
+      return "[START_TICKET] Sure, let's get your project details logged.";
+    }
+    if (/varmaan|devstral|agent|dpo|qlora/.test(q)) {
+      return "**Varmaan-24B** is Zeros' open-weight Devstral coding agent CLI & QLoRA + DPO post-training pipeline with a 20-test sandbox/SSRF suite: [View on GitHub](https://github.com/Zeros-CodeXD/Varmaan).";
+    }
+    if (/titan|apex|cyan|project|repo/.test(q)) {
+      return "Zeros builds **Varmaan-24B** (coding agent), **TITAN Forensics** (Supabase + Streamlit), **APEX TITAN** (local Ollama trading terminal), and **CYAN AI** (offline voice assistant). Check the **Projects** tab or email **" + CONTACT_EMAIL + "**.";
+    }
+    return `Public LLM endpoint is temporarily busy. Ask about **Varmaan-24B**, type **hire** to send an inquiry, or email **${CONTACT_EMAIL}**.`;
+  }
+
+  async function orchestrateReply(userMessage) {
+    if (typingIndicator) typingIndicator.style.display = 'flex';
+    if (chatInputField) chatInputField.disabled = true;
+
+    let finalResponse = "";
+    try {
+      finalResponse = await queryPublicPollinations(userMessage);
+    } catch (_) {
+      finalResponse = offlinePortfolioReply(userMessage);
+    }
+
+    const waitingForTicket = processBotResponse(finalResponse, userMessage);
+    if (!waitingForTicket) {
       if (typingIndicator) typingIndicator.style.display = 'none';
       if (chatInputField) {
         chatInputField.disabled = false;
@@ -503,24 +497,22 @@ RULE 3: If the user explicitly asks to start a project, hire Zeros, open a ticke
     }
   }
 
-  function sendTicketToGmail() {
-    // Lazy initialize EmailJS client side
-    if ((window as any).emailjs) {
-      (window as any).emailjs.init(EMAILJS_PUBLIC_KEY);
-      (window as any).emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, ticketPayload)
-      .then(() => {
-        addBotMessage("Encrypted ticket dispatched to Zeros' terminal successfully. He will review your inquiry and contact you shortly.");
-        chatState = "DONE";
-        if (chatInputField) chatInputField.disabled = false;
-      }, (error: any) => {
-        addBotMessage("System Error: Failed to route ticket via EmailJS. Please reach out via email directly.");
-        console.error("EmailJS Error:", error);
-        chatState = "DONE";
-        if (chatInputField) chatInputField.disabled = false;
-      });
+  function sendTicketEmail() {
+    if (window.emailjs) {
+      window.emailjs.init(EMAILJS_PUBLIC_KEY);
+      window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, ticketPayload)
+        .then(() => {
+          addBotMessage("Inquiry dispatched to Zeros successfully. He will reply via email shortly.");
+          chatState = "LLM_MODE";
+          if (chatInputField) chatInputField.disabled = false;
+        }, () => {
+          addBotMessage(`EmailJS delivery failed. Please reach out directly at **${CONTACT_EMAIL}**.`);
+          chatState = "LLM_MODE";
+          if (chatInputField) chatInputField.disabled = false;
+        });
     } else {
-      addBotMessage("SDK Error: EmailJS SDK was not loaded. Please email directly at **ayanc8261@gmail.com**.");
-      chatState = "DONE";
+      addBotMessage(`EmailJS SDK not loaded. Please email directly at **${CONTACT_EMAIL}**.`);
+      chatState = "LLM_MODE";
       if (chatInputField) chatInputField.disabled = false;
     }
   }
@@ -529,23 +521,23 @@ RULE 3: If the user explicitly asks to start a project, hire Zeros, open a ticke
     if (!chatInputField) return;
     const text = chatInputField.value.trim();
     if (!text) return;
-    
+
     addUserMessage(text);
     chatInputField.value = '';
 
     const packageTriggers = [
       "I want to purchase the AI Chatbot package",
       "I want the B2B Lead Extraction package",
-      "I need Web Tweaks for my site",
-      "I want to request a custom offline bot like CYAN"
+      "I need Web Fixes for my site",
+      "I want to request a custom offline bot like CYAN",
     ];
 
-    if (text.toLowerCase() === "cancel" || text.toLowerCase() === "exit" || text.toLowerCase() === "stop") {
+    if (["cancel", "exit", "stop"].includes(text.toLowerCase())) {
       chatState = "LLM_MODE";
       ticketPayload.name = "";
       ticketPayload.email = "";
       ticketPayload.project_details = "";
-      addBotMessage("Ticket creation aborted. How else can I assist you today?");
+      addBotMessage("Inquiry cancelled. How else can I help?");
       return;
     }
 
@@ -555,36 +547,33 @@ RULE 3: If the user explicitly asks to start a project, hire Zeros, open a ticke
       ticketPayload.email = "";
       ticketPayload.project_details = "";
     }
-    
+
     if (chatState === "LLM_MODE") {
-      await orchestrateAIFallback(text);
-    } 
-    else if (chatState === "NAME") {
+      await orchestrateReply(text);
+    } else if (chatState === "NAME") {
       const lower = text.toLowerCase();
       const invalid = ["idk", "i don't know", "i dont know", "no", "yes", "none", "anonymous", "what", "why", "test"];
       if (text.length >= 2 && text.length <= 40 && !invalid.some(p => lower === p || lower.includes("i don't"))) {
         ticketPayload.name = text;
-        addBotMessage(`Thank you, **${text}**. What is the best **Email Address** to reach you at?`);
+        addBotMessage(`Thanks, **${text}**. What is the best **Email Address** to reach you at?`);
         chatState = "EMAIL";
       } else {
-        addBotMessage("That doesn't look like a valid name. Please provide your actual name to proceed, or type **'cancel'** to exit.");
+        addBotMessage("Please share your name (2–40 chars), or type **'cancel'** to exit.");
       }
-    } 
-    else if (chatState === "EMAIL") {
+    } else if (chatState === "EMAIL") {
       if (text.includes("@") && text.includes(".")) {
         ticketPayload.email = text;
-        addBotMessage("Email verified. Finally, briefly describe the software, scraper, or website you need built.");
+        addBotMessage("Got it. Briefly describe the project or tool you want to build.");
         chatState = "PROJECT";
       } else {
-        addBotMessage("That doesn't look like a valid email. Please try again, or type **'cancel'** to exit.");
+        addBotMessage("Please enter a valid email address, or type **'cancel'** to exit.");
       }
-    } 
-    else if (chatState === "PROJECT") {
+    } else if (chatState === "PROJECT") {
       ticketPayload.project_details = text;
       chatInputField.disabled = true;
-      addBotMessage("Processing inquiry... Verifying secure connection...");
+      addBotMessage("Sending inquiry...");
       ticketPayload.ip_address = await fetchUserIP();
-      sendTicketToGmail();
+      sendTicketEmail();
     }
   }
 </script>
