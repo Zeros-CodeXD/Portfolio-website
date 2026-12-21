@@ -297,11 +297,12 @@
   const SYSTEM_INSTRUCTION = `You are ZerosProt, the portfolio AI assistant for Zeros (Zeros-CodeXD), an AI & software engineer.
 Tone: clear, direct, technically accurate, concise.
 Zeros' real open-source and live projects:
-1. Varmaan-24B: Open-weight Apache-2.0 coding agent CLI & Devstral-Small-2507 post-training pipeline (QLoRA + offline DPO, 150-line observation cap, SSRF-hardened web lookup, 20/20 CI tests). Repo: https://github.com/Zeros-CodeXD/Varmaan
+1. Varmaan-24B (v0.3.0 / v19 SFT+DPO): Open-weight Apache-2.0 coding agent CLI & Devstral-Small-2507 post-training pipeline (39/40 HumanEval, 41/50 MBPP+, ~20% fewer agent steps, pure-PyTorch offline DPO, Playwright UI audit, 30/30 tests). Repo: https://github.com/Zeros-CodeXD/Varmaan
 2. TITAN Forensics: Macro-forensics financial dashboard built with Python, Streamlit, Supabase Auth, and PostgreSQL. Repo: https://github.com/Zeros-CodeXD/Titan-forensics
 3. TITAN Intel API: FastAPI REST service for concurrent domain email/contact extraction.
 4. APEX TITAN v2.0: Privacy-first CustomTkinter financial terminal with mplfinance candlestick charts and local Ollama phi3.5 analyst. Repo: https://github.com/Zeros-CodeXD/Apex-Titan-AI
 5. CYAN AI Assistant: 100% offline desktop voice assistant using Ollama, Piper TTS, and SpeechRecognition. Repo: https://github.com/Zeros-CodeXD/Cyan-AI-Assistant
+6. PickFlow: Zero-backend TypeScript A/B merge-sort ranking app for 3-16 items. Repo: https://github.com/Zeros-CodeXD/PickFlow
 
 Standard service packages:
 1. AI Chatbot Integration ($150 - $300)
@@ -468,10 +469,10 @@ RULE 3: If the user asks to hire Zeros, start a project, open a ticket, or purch
       return "[START_TICKET] Sure, let's get your project details logged.";
     }
     if (/varmaan|devstral|agent|dpo|qlora/.test(q)) {
-      return "**Varmaan-24B** is Zeros' open-weight Devstral coding agent CLI & QLoRA + DPO post-training pipeline with a 20-test sandbox/SSRF suite: [View on GitHub](https://github.com/Zeros-CodeXD/Varmaan).";
+      return "**Varmaan-24B** is Zeros' open-weight Devstral coding agent CLI & QLoRA + DPO post-training pipeline (`v19 SFT+DPO`: 39/40 HumanEval, 41/50 MBPP+, ~20% fewer steps) with a 30-test sandbox/SSRF/UI suite: [View on GitHub](https://github.com/Zeros-CodeXD/Varmaan).";
     }
     if (/titan|apex|cyan|project|repo/.test(q)) {
-      return "Zeros builds **Varmaan-24B** (coding agent), **TITAN Forensics** (Supabase + Streamlit), **APEX TITAN** (local Ollama trading terminal), and **CYAN AI** (offline voice assistant). Check the **Projects** tab or email **" + CONTACT_EMAIL + "**.";
+      return "Zeros builds **Varmaan-24B** (coding agent), **PickFlow** (TypeScript ranking app), **TITAN Forensics** (Supabase + Streamlit), **APEX TITAN** (local Ollama trading terminal), and **CYAN AI** (offline voice assistant). Check the **Projects** tab or email **" + CONTACT_EMAIL + "**.";
     }
     return `Public LLM endpoint is temporarily busy. Ask about **Varmaan-24B**, type **hire** to send an inquiry, or email **${CONTACT_EMAIL}**.`;
   }
