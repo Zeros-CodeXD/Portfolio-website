@@ -6,7 +6,8 @@ Personal developer portfolio built with **Astro** and **Tailwind CSS v4**, deplo
 
 ## Featured Projects Showcased
 
-- **[Varmaan](https://github.com/Zeros-CodeXD/Varmaan)** — Open-weight Devstral-24B coding agent CLI, sandboxed verification runtime (`20` unit & security tests), and dual-T4 QLoRA + DPO post-training pipeline ([Project Page](https://zeros-codexd.github.io/Varmaan/)).
+- **[Varmaan](https://github.com/Zeros-CodeXD/Varmaan)** — `v0.3.0 (v19 SFT+DPO)` Devstral-24B coding agent CLI (`39/40` HumanEval, `41/50` MBPP+, `~20%` fewer steps, `30/30` tests) · [Weights on Hugging Face](https://huggingface.co/ZerosCODEXD/varmaan-24b-v1-lora).
+- **[PickFlow](https://github.com/Zeros-CodeXD/PickFlow)** — Deterministic TypeScript A/B merge-sort ranking web app with Undo and zero-backend sharing.
 - **[Apex Titan AI](https://github.com/Zeros-CodeXD/Apex-Titan-AI)** — Privacy-first desktop financial terminal using `CustomTkinter`, `yfinance`, `mplfinance`, and local Ollama inference.
 - **[Cyan AI Assistant](https://github.com/Zeros-CodeXD/Cyan-AI-Assistant)** — Fully offline voice assistant powered by local Ollama models and Piper TTS.
 - **[Titan Forensics](https://github.com/Zeros-CodeXD/Titan-forensics)** — Macro-forensics financial dashboard built with Python, Streamlit, Supabase, and PostgreSQL.
