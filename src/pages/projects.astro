@@ -17,8 +17,9 @@ const projects = [
       'Workspace-jailed file tools with unique snippet patching & path-traversal blocking',
       'Secret-stripped subprocess sandbox for isolated Python/Node test verification',
       'SSRF-safe live web search & docs fetch blocking private/loopback IPs and unsafe redirects',
-      'Verified multi-turn dataset pipeline (SWE-smith, BigCodeBench, CodeContests) + DPO pair generator',
-      'Automated 20-test unit & security CI suite passing on GitHub Actions',
+      'Uncontaminated v19 SFT+DPO pipeline (pure-PyTorch offline DPO: 39/40 HumanEval, 41/50 MBPP+, ~20% fewer agent steps)',
+      'Model-agnostic Tailwind v4 design grounding & Playwright headless UI audit toolkit (inspect_ui)',
+      'Automated 30-test unit, security & UI evaluation suite passing locally and on CI',
     ],
     links: [
       { label: 'View Project Page ↗', href: 'https://zeros-codexd.github.io/Varmaan/', primary: true },
@@ -26,6 +27,26 @@ const projects = [
     ],
     glowColor: 'cyan',
     icon: '🧠',
+  },
+  {
+    id: 'pickflow',
+    name: 'PICKFLOW',
+    subtitle: 'Deterministic Pairwise Ranking Web App',
+    tags: ['TypeScript', 'Merge Sort', 'Zero-Backend'],
+    tagColors: ['cyan', 'purple', 'green'],
+    status: 'Open Source',
+    statusColor: 'green',
+    description: `Stop overthinking lists. Tap A or B to rank 3–16 items using a deterministic merge-sort comparison engine with full Undo history and zero-backend link sharing.`,
+    features: [
+      'Deterministic pairwise merge-sort engine minimizing comparisons',
+      'Instant Undo support and clean keyboard/tap controls',
+      'Zero-backend shareable state encoded directly in the URL',
+    ],
+    links: [
+      { label: 'View Source Code ↗', href: 'https://github.com/Zeros-CodeXD/PickFlow', primary: true },
+    ],
+    glowColor: 'cyan',
+    icon: '⚡',
   },
   {
     id: 'titan-forensics',
