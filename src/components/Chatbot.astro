@@ -297,7 +297,8 @@
   const SYSTEM_INSTRUCTION = `You are ZerosProt, the portfolio AI assistant for Zeros (Zeros-CodeXD), an AI & software engineer.
 Tone: clear, direct, technically accurate, concise.
 Zeros' real open-source and live projects:
-1. Varmaan-24B (v0.3.0 / v19 SFT+DPO): Open-weight Apache-2.0 coding agent CLI & Devstral-Small-2507 post-training pipeline (39/40 HumanEval, 41/50 MBPP+, ~20% fewer agent steps, pure-PyTorch offline DPO, Playwright UI audit, 30/30 tests). Weights: https://huggingface.co/ZerosCODEXD/varmaan-24b-v1-lora | Repo: https://github.com/Zeros-CodeXD/Varmaan
+1. Varmaan-24B (v0.3.0 / v19 SFT+DPO): Open-weight Apache-2.0 coding agent CLI & Devstral-Small-2507 post-training pipeline (39/40 HumanEval, 41/50 MBPP+, ~20% fewer steps, 30/30 tests). Standalone 13.35 GiB Q4_K_M GGUF (ollama run hf.co/ZerosCODEXD/varmaan-24b-v1-gguf:Q4_K_M) + LoRA: https://huggingface.co/ZerosCODEXD/varmaan-24b-v1-lora | Repo: https://github.com/Zeros-CodeXD/Varmaan
+1b. Varmaan-Decide (v6): Zero-config local secret redactor, prompt-injection firewall & calibrated router for coding CLIs (DeBERTa-v3-large FP32 ONNX: pii F1=0.9747, safety F1=0.9843, tier=86.77%, Tamarillo OOD 94.83%). Weights: https://huggingface.co/ZerosCODEXD/varmaan-decide-deberta-v3-large | Repo: https://github.com/Zeros-CodeXD/Varmaan-Decide
 2. TITAN Forensics: Macro-forensics financial dashboard built with Python, Streamlit, Supabase Auth, and PostgreSQL. Repo: https://github.com/Zeros-CodeXD/Titan-forensics
 3. TITAN Intel API: FastAPI REST service for concurrent domain email/contact extraction.
 4. APEX TITAN v2.0: Privacy-first CustomTkinter financial terminal with mplfinance candlestick charts and local Ollama phi3.5 analyst. Repo: https://github.com/Zeros-CodeXD/Apex-Titan-AI
@@ -468,8 +469,11 @@ RULE 3: If the user asks to hire Zeros, start a project, open a ticket, or purch
     if (/(hire|start a project|purchase|package|quote|ticket|build|custom)/.test(q)) {
       return "[START_TICKET] Sure, let's get your project details logged.";
     }
+    if (/decide|router|firewall|redact|deberta/.test(q)) {
+      return "**Varmaan-Decide (v6)** is Zeros' zero-config secret redactor, prompt-injection firewall & calibrated router (`DeBERTa-v3-large`: `pii F1=0.9747`, `safety F1=0.9843`, `tier=86.77%`, `100%` FP32 ONNX parity): [Hugging Face](https://huggingface.co/ZerosCODEXD/varmaan-decide-deberta-v3-large) · [GitHub](https://github.com/Zeros-CodeXD/Varmaan-Decide).";
+    }
     if (/varmaan|devstral|agent|dpo|qlora/.test(q)) {
-      return "**Varmaan-24B** is Zeros' open-weight Devstral coding agent CLI & QLoRA + DPO post-training pipeline (`v19 SFT+DPO`: 39/40 HumanEval, 41/50 MBPP+, ~20% fewer steps) with a 30-test sandbox/SSRF/UI suite: [Hugging Face](https://huggingface.co/ZerosCODEXD/varmaan-24b-v1-lora) · [GitHub](https://github.com/Zeros-CodeXD/Varmaan).";
+      return "**Varmaan-24B** is Zeros' open-weight Devstral coding agent CLI (`v19 SFT+DPO`: 39/40 HumanEval, 41/50 MBPP+, ~20% fewer steps, 30/30 tests). Run with `ollama run hf.co/ZerosCODEXD/varmaan-24b-v1-gguf:Q4_K_M` · [GGUF](https://huggingface.co/ZerosCODEXD/varmaan-24b-v1-gguf) · [GitHub](https://github.com/Zeros-CodeXD/Varmaan).";
     }
     if (/titan|apex|cyan|project|repo/.test(q)) {
       return "Zeros builds **Varmaan-24B** (coding agent), **PickFlow** (TypeScript ranking app), **TITAN Forensics** (Supabase + Streamlit), **APEX TITAN** (local Ollama trading terminal), and **CYAN AI** (offline voice assistant). Check the **Projects** tab or email **" + CONTACT_EMAIL + "**.";
