@@ -6,7 +6,8 @@ Personal developer portfolio built with **Astro** and **Tailwind CSS v4**, deplo
 
 ## Featured Projects Showcased
 
-- **[Varmaan](https://github.com/Zeros-CodeXD/Varmaan)** — `v0.3.0 (v19 SFT+DPO)` Devstral-24B coding agent CLI (`39/40` HumanEval, `41/50` MBPP+, `~20%` fewer steps, `30/30` tests) · [Weights on Hugging Face](https://huggingface.co/ZerosCODEXD/varmaan-24b-v1-lora).
+- **[Varmaan-24B](https://github.com/Zeros-CodeXD/Varmaan)** — `v0.3.0 (v19 SFT+DPO)` Devstral-24B coding agent CLI (`39/40` HumanEval, `41/50` MBPP+, `~20%` fewer steps, `30/30` tests) · [Q4_K_M GGUF](https://huggingface.co/ZerosCODEXD/varmaan-24b-v1-gguf) · [LoRA](https://huggingface.co/ZerosCODEXD/varmaan-24b-v1-lora).
+- **[Varmaan-Decide](https://github.com/Zeros-CodeXD/Varmaan-Decide)** — Zero-config local secret redactor, prompt-injection firewall & router (`DeBERTa-v3-large v6`: `pii F1=0.9747`, `safety F1=0.9843`, `tier=86.77%`, `Tamarillo` `phi4_ood_test 94.83%`) · [HF Weights](https://huggingface.co/ZerosCODEXD/varmaan-decide-deberta-v3-large).
 - **[PickFlow](https://github.com/Zeros-CodeXD/PickFlow)** — Deterministic TypeScript A/B merge-sort ranking web app with Undo and zero-backend sharing.
 - **[Apex Titan AI](https://github.com/Zeros-CodeXD/Apex-Titan-AI)** — Privacy-first desktop financial terminal using `CustomTkinter`, `yfinance`, `mplfinance`, and local Ollama inference.
 - **[Cyan AI Assistant](https://github.com/Zeros-CodeXD/Cyan-AI-Assistant)** — Fully offline voice assistant powered by local Ollama models and Piper TTS.
